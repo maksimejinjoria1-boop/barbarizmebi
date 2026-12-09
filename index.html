@@ -370,7 +370,7 @@ function renderDictionary() {
   const entries = vocabulary.filter(([word,meaning,language]) =>
     (!origin || origin===language) && (word.includes(query) || meaning.includes(query)));
   byId('rows').closest('.scroll').scrollTop = 0;
-  byId('results').textContent = entries.length?'ნაპოვნია '+entries.length+' ჩანაწერი.':'შესაბამისი სიტყვა ვერ მოიძებნა.';
+  byId('results').textContent = entries.length?'ნაპოვნია '+entries.length+' სიტყვა':'შესაბამისი სიტყვა ვერ მოიძებნა.';
   byId('rows').replaceChildren(...entries.map(([word,meaning,,path])=>{
     const row = element('tr');
     const source = element('td');
