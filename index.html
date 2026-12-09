@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ითამაშე, გაარჩიე ბარბარიზმი ქართული შესატყვისისგან და გაიგე, როგორ ვრცელდება ბარბარიზმები.">
+<title>ბარბარიზმები</title>
+<style>
+:root{color-scheme:light;--ink:#151d30;--muted:#4a5368;--blue:#243b98;--purple:#422c83;--paper:#f8f6ff;--line:#ded8ef;--white:#fff;--lime:#eafaab}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Noto Sans Georgian",system-ui,sans-serif}a{color:inherit;text-underline-offset:.22em}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7254c9;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.24}h2{font-size:clamp(1.75rem,4vw,2.55rem);letter-spacing:-.035em}.wrap{width:min(1120px,calc(100% - 64px));margin:auto}.skip{position:absolute;top:-6rem;left:1rem;background:white;color:var(--ink);padding:10px;z-index:5}.skip:focus{top:1rem}
+header{background:#171b3d;color:white}.bar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:1.15rem;font-weight:850;text-decoration:none}.brand span{margin-right:8px;color:var(--lime)}nav{display:flex;flex-wrap:wrap;gap:7px 20px}nav a{font-size:.9rem;text-decoration:none}nav a:hover{text-decoration:underline}h1{font-size:clamp(2.15rem,6vw,4.5rem);letter-spacing:-.05em;margin:0 0 22px}.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:.875rem;color:var(--muted)}progress{width:100%;height:8px;accent-color:#5947ac;display:block;margin-top:7px}.option,.primary{border:1px solid #bbb2dc;border-radius:12px;background:#f2eeff;padding:10px 12px;font-weight:800;min-height:56px;overflow-wrap:anywhere}.option:not(:disabled):hover{background:#e6ddff}.primary{background:var(--lime);border-color:#a9bb6b;min-height:0;margin-top:13px}.sourcesmall{font-size:.86rem;color:var(--blue);display:inline-block;margin-top:5px}.section{padding:58px 0;scroll-margin-top:12px}.intro{color:var(--muted);margin-top:10px;max-width:760px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}.card{padding:19px;background:var(--white);border:1px solid var(--line);border-radius:14px}.card h3{font-size:1.08rem}.card p{margin-top:9px;color:var(--muted)}.tint{background:#eeebfb;border-block:1px solid var(--line)}.table-wrap{background:var(--white);border:1px solid var(--line);border-radius:15px;margin-top:20px;overflow:hidden}.filters{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:end;gap:18px 24px;padding:clamp(14px,3vw,24px);background:#f4f0fd}
+.filter-label,.origins legend{display:block;font-size:.85rem;font-weight:800;color:#433862;margin:0 0 6px;padding:0}
+.search-field{position:relative;min-width:0}.search-icon{position:absolute;left:16px;top:50%;width:14px;height:14px;border:2px solid #64578a;border-radius:50%;transform:translateY(-64%);pointer-events:none}.search-icon::after{content:"";position:absolute;top:9px;left:9px;width:7px;height:2px;border-radius:2px;background:#64578a;transform:rotate(45deg);transform-origin:left}
+.search-field input{width:100%;min-width:0;height:48px;padding:0 12px 0 44px;border:1px solid #cbbfe2;border-radius:12px;background:#fff}.search-field input::placeholder{color:#665d79}.search-field input:hover{border-color:#9d89bd}
+.origins{margin:0;padding:0;border:0;min-width:0}.origin-options{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-height:48px;padding:4px;border:1px solid #ddd2ee;border-radius:12px;background:#eae3f6}
+.origin-options input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.origin-options label{display:grid;place-items:center;min-width:0;padding:6px 12px;border-radius:8px;color:#483963;font-size:.88rem;font-weight:750;line-height:1.3;text-align:center;cursor:pointer}.origin-options label:hover{background:#f6f2fb}.origin-options input:checked+label{background:#422c83;color:#fff}.origin-options input:focus-visible+label{outline:3px solid #7254c9;outline-offset:2px}
+.results{color:var(--muted);background:#f4f0fd;font-size:.85rem;margin:0;padding:0 clamp(14px,3vw,24px) 13px}
+.scroll{max-height:min(26rem,60vh);overflow:auto;scrollbar-color:#9b88bc #f4f0fd}.scroll:focus-visible{outline:2px solid #7254c9;outline-offset:-2px}.scroll thead th{position:sticky;top:0;z-index:1}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:11px 15px;border-top:1px solid var(--line)}th{background:#efebfa;font-size:.9rem}td:first-child{font-weight:700}.references li{margin-top:9px}.references a,td a{color:var(--blue)}footer{background:#171b3d;color:#e5e1f3;padding:23px 0}
+@media(max-width:800px){.wrap{width:calc(100% - 36px)}.cards{grid-template-columns:1fr}.bar{padding:13px 0;flex-wrap:wrap}.section{padding:43px 0}}
+@media(max-width:720px){.filters{grid-template-columns:1fr;gap:14px}}
+@media(max-width:460px){.origin-options label{padding-inline:3px}.option{padding:8px}}
+/* Word defense */
+.defense{background:radial-gradient(ellipse at 6% 3%,#fdfbff 5%,#f0e9fc 54%,#e5ddf6 100%);border-bottom:1px solid #ddd5ef}
+.opening-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,5vw,64px);align-items:center}
+.opening-copy h1{font-size:clamp(2rem,4.7vw,4rem);margin-bottom:15px;color:#211a3e}
+.opening-copy p{max-width:31ch;color:#514565;font-size:clamp(1rem,1.6vw,1.15rem)}
+.opening-copy a{display:inline-block;margin-top:17px;color:#492c81;font-weight:750}
+.game-meta{display:flex;justify-content:space-between;gap:6px 18px;align-items:center;flex-wrap:wrap;color:#ddd1fa;font-size:.85rem;font-weight:750;margin-bottom:14px}
+.game-meta span:first-child{border:1px solid #70618d;border-radius:99px;padding:3px 10px;background:#3a315b}
+.defense-panel .game-intro-title{font-size:clamp(1.3rem,2.7vw,2.05rem);letter-spacing:-.025em;margin-bottom:9px}
+.game-intro-copy{color:#ece6fa;font-size:.96rem}
+.word-track.preview .incoming-word{animation:none}
+.defense-panel .game-start{margin-top:4px;padding:10px 17px}
+
+.defense-panel{min-width:0;min-height:320px;background:#25234b;color:#fff;border:1px solid #51476b;border-radius:20px;padding:clamp(15px,3vw,26px);display:flex;flex-direction:column;justify-content:center;box-shadow:0 16px 32px #28204724}
+.defense-panel .stats{color:#ded9f4}.defense-panel progress{accent-color:#bfadff}.defense-panel h3{font-size:1.35rem;margin-bottom:12px}.defense-panel h2{margin-bottom:12px}
+.defense-panel .primary{background:#dfd0ff;border-color:#bda7e4;color:#282047;align-self:flex-start}.defense-panel .primary:hover{background:#edE4ff}
+.word-track{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;margin:14px 0 12px;min-height:117px;display:grid;grid-template-columns:minmax(0,1fr) minmax(108px,34%);background:repeating-linear-gradient(0deg,transparent 0 25px,#484366 25px 26px),#312e55;border:1px solid #625a85;border-radius:12px}
+.word-lane{display:grid;align-items:center;justify-items:end;min-width:0;padding:12px}
+.defense-territory{position:relative;z-index:-1;display:grid;align-content:center;justify-items:center;gap:3px;padding:8px;border-left:2px dashed #c0acef;background:#403468;color:#f1eaff;font-weight:800;font-size:clamp(.72rem,2vw,.9rem);line-height:1.2}
+.defense-territory svg{display:block;width:min(100%,126px);height:auto;fill:#cbb8fa;stroke:#f6eeff;stroke-width:1.35;stroke-linejoin:round}
+.incoming-word{max-width:100%;padding:8px 12px;border-radius:8px;background:#f3edff;color:#2f2450;font-weight:850;font-size:clamp(.96rem,3vw,1.25rem);text-align:center;overflow-wrap:anywhere;animation:word-arrival .65s ease-out both}
+.word-track.open .defense-territory{border-left-color:transparent}
+.word-track.open .incoming-word{animation:word-crossing .65s ease-in both}
+.word-track.blocked .incoming-word{animation:word-blocked .85s cubic-bezier(.45,0,.85,.65) both}
+@keyframes word-arrival{from{transform:translateX(-85%);opacity:.35}to{transform:translateX(0);opacity:1}}
+@keyframes word-crossing{from{transform:translateX(0);opacity:1}to{transform:translateX(calc(100% + 2rem));opacity:0}}
+@keyframes word-blocked{from{transform:translateX(0);opacity:1}to{transform:translateX(-100cqw);opacity:0}}
+@media(max-width:380px){.word-lane{padding:7px}.incoming-word{padding-inline:7px}.defense-territory{padding-inline:5px}}
+.defense-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.defense-actions .option{min-height:46px;font-size:.94rem}.defense-stop{background:#332e57;color:#f4efff;border-color:#8173aa}.defense-pass{background:#e6daff;color:#33235b;border-color:#bda7e4}
+.defense-actions .defense-stop:hover:not(:disabled){background:#49406f}.defense-actions .defense-pass:hover:not(:disabled){background:#d9c6ff}
+.defense-panel button:focus-visible{outline-color:#fff}.defense-feedback{margin-top:10px;color:#eee7ff}.defense-feedback:empty{margin:0}.defense-panel .feedback-link{color:#eee7ff}
+@media(max-width:800px){.opening-layout{grid-template-columns:1fr;gap:24px}.defense-panel{min-height:0}}
+@media(prefers-reduced-motion:reduce){.word-track .incoming-word,.word-track.open .incoming-word,.word-track.blocked .incoming-word{animation:none}.word-track.blocked .incoming-word{visibility:hidden}}
+/* Decorative words sit between the section backgrounds and the content. */
+main{position:relative;isolation:isolate}
+main .wrap{position:relative;z-index:2}
+.drifting-words{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;user-select:none}
+.drifting-words span{position:absolute;top:var(--y);left:var(--x);color:#372165;opacity:.09;font-size:clamp(1.3rem,3.2vw,3rem);font-weight:850;line-height:1;white-space:nowrap;text-decoration:line-through;text-decoration-thickness:.08em;animation:background-drift var(--duration) var(--delay) ease-in-out infinite alternate}
+@keyframes background-drift{0%{transform:translate(-38px,20px) rotate(-9deg)}55%{transform:translate(28px,-24px) rotate(-2deg)}100%{transform:translate(62px,5px) rotate(5deg)}}
+@media(max-width:800px){.drifting-words span{opacity:.07}}
+@media(prefers-reduced-motion:reduce){.drifting-words span{animation:none}}
+.defense-verdict{position:relative;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:850;line-height:1.25;margin-bottom:5px}
+.defense-verdict.correct{color:#e6d0ff;animation:correct-glow .65s ease-out both}
+.defense-verdict.incorrect{color:#ffbcb8}
+@keyframes correct-glow{0%{opacity:.65;text-shadow:0 0 0 transparent}45%{opacity:1;text-shadow:0 0 18px #d6afff}100%{opacity:1;text-shadow:0 0 0 transparent}}
+@media(prefers-reduced-motion:reduce){.defense-verdict.correct{animation:none}}
+.verdict-confetti{position:absolute;inset:0;pointer-events:none}
+.verdict-confetti i{position:absolute;left:3.3rem;top:45%;width:6px;height:9px;border-radius:2px;background:var(--flake-color);opacity:0;animation:verdict-flake .78s ease-out both}
+@keyframes verdict-flake{0%{opacity:0;transform:translate(0,0) scale(.45)}18%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translate(var(--flake-x),var(--flake-y)) rotate(var(--flake-turn)) scale(.55)}}
+@media(prefers-reduced-motion:reduce){.verdict-confetti{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#defense">თამაშზე გადასვლა</a>
+<header><div class="wrap bar"><a class="brand" href="#top"><span aria-hidden="true">ა</span>ბარბარიზმები</a><nav aria-label="მთავარი მენიუ"><a href="#defense">თამაში</a><a href="#causes">რატომ ჩნდება?</a><a href="#actions">როგორ შევამციროთ?</a><a href="#dictionary">ლექსიკონი</a></nav></div></header>
+<main id="top">
+<div class="drifting-words" aria-hidden="true">
+<span style="--y:0.8%;--x:43%;--duration:15s;--delay:-14s">დედლაინი</span>
+<span style="--y:13%;--x:3%;--duration:19s;--delay:-23s">კურტკა</span>
+<span style="--y:22%;--x:83%;--duration:16s;--delay:-9s">მითინგი</span>
+<span style="--y:29%;--x:1%;--duration:18s;--delay:-18s">ივენთი</span>
+<span style="--y:38%;--x:82%;--duration:21s;--delay:-7s">ლინკი</span>
+<span style="--y:46%;--x:4%;--duration:17s;--delay:-10s">დასეივება</span>
+<span style="--y:57%;--x:76%;--duration:18s;--delay:-15s">საროჩკა</span>
+<span style="--y:65%;--x:2%;--duration:16s;--delay:-12s">პოლი</span>
+<span style="--y:75%;--x:83%;--duration:20s;--delay:-4s">კუხნა</span>
+<span style="--y:84%;--x:0%;--duration:18s;--delay:-14s">გაიდლაინი</span>
+<span style="--y:92%;--x:79%;--duration:15s;--delay:-11s">სპიჩკა</span>
+<span style="--y:97%;--x:35%;--duration:21s;--delay:-5s">დედლაინი</span>
+<span style="--y:3%;--x:74%;--duration:16s;--delay:-3s">დაფეისთება</span>
+<span style="--y:7%;--x:11%;--duration:17s;--delay:-4s">ვედრო</span>
+<span style="--y:11%;--x:43%;--duration:17s;--delay:-5s">ზონტიკი</span>
+<span style="--y:17%;--x:69%;--duration:18s;--delay:-6s">დესტინაცია</span>
+<span style="--y:25%;--x:34%;--duration:18s;--delay:-7s">პერერივი</span>
+<span style="--y:32%;--x:67%;--duration:19s;--delay:-8s">აჯენდა</span>
+<span style="--y:35%;--x:14%;--duration:19s;--delay:-9s">პადვალი</span>
+<span style="--y:41%;--x:44%;--duration:20s;--delay:-10s">შკაფი</span>
+<span style="--y:50%;--x:69%;--duration:21s;--delay:-11s">რუჩნიკი</span>
+<span style="--y:53%;--x:5%;--duration:21s;--delay:-12s">კალიასკა</span>
+<span style="--y:61%;--x:35%;--duration:16s;--delay:-13s">ლამპოჩკა</span>
+<span style="--y:69%;--x:72%;--duration:17s;--delay:-14s">ფერჩატკი</span>
+<span style="--y:73%;--x:8%;--duration:17s;--delay:-15s">რაკოვინა</span>
+<span style="--y:78%;--x:53%;--duration:18s;--delay:-16s">სუმკა</span>
+<span style="--y:81%;--x:83%;--duration:18s;--delay:-17s">ნასკი</span>
+<span style="--y:88%;--x:22%;--duration:19s;--delay:-18s">დაფორვარდება</span>
+<span style="--y:94%;--x:4%;--duration:19s;--delay:-19s">სპიჩკა</span>
+<span style="--y:3.4%;--x:16%;--duration:15s;--delay:-2s">ტუფლი</span>
+<span style="--y:11.5%;--x:46%;--duration:18s;--delay:-5s">ვაფშე</span>
+<span style="--y:19.6%;--x:16%;--duration:21s;--delay:-8s">ზაბორი</span>
+<span style="--y:30.5%;--x:80%;--duration:16s;--delay:-12s">ლუსტრა</span>
+<span style="--y:38.6%;--x:69%;--duration:19s;--delay:-15s">მარაზილკა</span>
+<span style="--y:49.5%;--x:28%;--duration:23s;--delay:-3s">პაკრიშკა</span>
+<span style="--y:57.6%;--x:4%;--duration:17s;--delay:-6s">პრიჩოსკა</span>
+<span style="--y:65.8%;--x:28%;--duration:20s;--delay:-9s">რუჩკა</span>
+<span style="--y:76.6%;--x:46%;--duration:15s;--delay:-13s">ფასილიტატორი</span>
+<span style="--y:84.8%;--x:16%;--duration:18s;--delay:-16s">ბორდი</span>
+<span style="--y:95.6%;--x:80%;--duration:22s;--delay:-4s">ლაითი</span>
+</div>
+<section class="section defense" id="defense" aria-label="დაიცავი ქართული ენა ბარბარიზმებისგან!">
+<div class="wrap opening-layout">
+<div class="opening-copy"><h1>ბარბარიზმები</h1><p>სოციალურ ქსელებში, მედიასა და ყოველდღიურ მეტყველებაში ინგლისური სიტყვებისა და რუსული კალკების უკონტროლო გამოყენება ენას ბუნებრიობას უკარგავს. ეს საიტი კი დაგეხმარება მათ ამოცნობაში თამაშისა და ლექსიკონის საშუალებით.</p><a href="#dictionary">ლექსიკონის ნახვა</a></div>
+<div class="defense-panel" id="defense-panel" aria-label="სიტყვების დაცვის თამაში"></div>
+</div>
+</section>
+<!-- Simplified SVG boundary adapted from geoBoundaries GEO ADM0 (2017), OpenStreetMap / Wambacher, https://www.geoboundaries.org/api/current/gbOpen/GEO/ADM0/ . Adaptation licensed CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/ . -->
+<template id="defense-map"><div class="defense-territory">
+<svg viewBox="0 0 152 82" aria-hidden="true" focusable="false"><path d="M9.1 4.0L6.0 4.6L4.0 9.7L9.1 11.8L9.9 15.6L11.2 16.7L12.2 15.9L14.9 16.8L16.3 18.3L22.4 18.8L24.6 21.5L26.4 21.3L28.5 26.8L33.6 27.8L35.0 29.0L37.1 38.4L38.8 41.9L39.1 45.6L41.4 49.3L41.9 54.0L40.6 58.4L37.5 61.3L37.0 63.8L38.8 64.7L40.4 64.5L42.9 66.4L45.9 63.6L47.5 64.5L50.5 63.9L57.8 66.2L59.5 61.9L64.3 61.7L63.8 64.5L64.9 65.2L65.9 64.4L68.4 68.0L72.6 70.0L70.8 71.5L72.2 71.5L73.0 73.8L76.1 73.0L77.6 73.7L78.2 75.3L80.2 74.6L84.1 75.7L86.1 74.2L91.3 73.0L92.9 73.4L93.3 71.7L96.8 73.0L97.1 72.1L99.4 73.6L100.9 72.3L101.1 73.3L101.8 72.7L102.2 73.2L102.5 71.9L104.2 71.9L105.0 72.9L106.4 72.2L108.4 72.9L106.9 71.9L106.9 70.1L110.0 71.4L114.6 66.6L117.5 65.1L119.2 66.5L120.7 65.6L123.2 67.9L127.1 68.6L125.8 70.2L126.7 71.3L131.2 73.7L138.2 73.3L140.1 75.8L142.0 76.0L142.8 77.2L144.0 75.6L146.1 75.6L146.3 72.9L148.0 70.6L147.3 69.3L146.3 68.1L145.6 68.4L145.8 67.5L143.1 66.9L139.4 64.4L138.6 62.3L139.6 62.4L139.2 61.2L138.2 61.5L137.9 60.4L137.4 61.6L136.4 60.7L136.6 56.6L138.8 56.4L140.8 54.4L141.4 52.4L140.8 51.6L138.3 51.5L137.0 49.4L134.5 50.3L133.8 48.7L130.7 49.0L130.0 46.8L127.7 46.9L123.9 43.8L124.8 41.4L126.9 41.0L127.4 35.7L125.9 36.0L123.1 34.0L119.8 33.9L118.2 34.8L114.2 29.4L111.7 29.9L110.1 28.2L108.4 28.3L106.6 32.1L105.3 28.9L101.3 27.7L100.1 28.6L100.5 29.7L96.2 29.0L94.4 31.8L89.9 32.6L88.3 34.0L86.0 32.6L84.5 32.9L83.4 31.6L85.3 29.0L84.7 28.0L81.1 26.4L80.1 24.8L75.2 24.1L72.0 22.8L68.8 20.1L68.9 18.3L65.1 15.8L62.7 15.5L60.9 17.0L56.4 14.8L55.5 13.5L53.0 14.9L51.3 14.3L47.6 15.6L44.2 13.7L42.5 15.1L40.8 14.0L38.4 14.6L34.3 11.8L33.7 10.4L31.5 11.2L28.5 9.3L27.3 9.8L25.3 8.5L24.2 8.8L22.9 6.8L21.6 6.8L18.0 4.7L15.4 5.9L9.1 4.0Z"/></svg>
+</div></template>
+<noscript><p class="wrap">თამაშისა და საძიებლის გამოსაყენებლად ბრაუზერში ჩართე JavaScript.</p></noscript>
+
+<section class="section wrap" id="causes"><h2>რატომ ჩნდება ბარბარიზმები?</h2>
+<div class="cards">
+<article class="card"><h3>ისტორიული ფაქტორები:</h3><p>წარსულში სხვადასხვა იმპერიის (განსაკუთრებით რუსეთის) გავლენამ ენაში დაამკვიდრა ბევრი ბარბარიზმი, რომლებსაც დღესაც ინერციით ვიყენებთ (მაგალითად: <em>პოლი, კუხნა, სპიჩკა</em>).</p></article>
+<article class="card"><h3>გლობალიზაცია და ინტერნეტი:</h3><p>ყოველდღიურად ვიყენებთ სოციალურ ქსელებს, ვუყურებთ უცხოურ ფილმებსა და ვიდეოებს (ძირითადად ინგლისურ და რუსულ ენებზე), საიდანაც უცხო სიტყვები ავტომატურად გადმოდის მეტყველებაში.</p></article>
+<article class="card"><h3>ტექნოლოგიური პროგრესი:</h3><p>ახალი ტექნოლოგიებისა და ტერმინების გაჩენისას საზოგადოებას უფრო უმარტივდება უკვე არსებული უცხო სიტყვის გამოყენება, ვიდრე ქართული შესატყვისის მოძებნა (მაგალითად: <em>დათაგვა, დასქრინვა, ლოქეიშენი</em>).</p></article>
+</div><a class="sourcesmall" href="#sources">კვლევა და ლექსიკონი</a></section>
+<section class="section tint" id="actions"><div class="wrap"><h2>როგორ შევამციროთ მათი გამოყენება?</h2><div class="cards">
+<article class="card"><h3>მედიისა და საჯარო პირების მაგალითი:</h3><p>ჟურნალისტებმა, ბლოგერებმა, პოლიტიკოსებმა და ცნობილმა სახეებმა უნდა დაიცვან სალიტერატურო ენის ნორმები, რადგან მათი მეტყველება პირდაპირ აისახება საზოგადოებაზე.</p></article>
+<article class="card"><h3>კითხვის კულტურის გაძლიერება:</h3><p>მხატვრული და სამეცნიერო ლიტერატურის კითხვა ამდიდრებს ლექსიკურ მარაგს, რის შემდეგაც ადამიანს აღარ უწევს აზრის გამოსახატავად უცხო სიტყვების მოშველიება.</p></article>
+<article class="card"><h3>ტექნოლოგიური ადაპტაცია:</h3><p>კომპიუტერული პროგრამების, აპლიკაციებისა და თამაშების ქართულ ენაზე თარგმნა ხელს უწყობს ტექნიკური ტერმინების ქართულად დამკვიდრებას.</p></article>
+</div></div></section>
+<section class="section wrap" id="dictionary"><h2>ბარბარიზმების საძიებელი</h2><p class="intro">მოძებნე ბარბარიზმი და მისი ქართული შესატყვისი.</p>
+<div class="table-wrap"><div class="filters">
+<div><label class="filter-label" for="search">სიტყვის ძებნა</label><div class="search-field"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="მაგ. კურტკა ან ქურთუკი"></div></div>
+<fieldset class="origins" id="origin"><legend>წარმომავლობა</legend><div class="origin-options">
+<input id="origin-all" type="radio" name="origin" value="" checked><label for="origin-all">ყველა</label>
+<input id="origin-ru" type="radio" name="origin" value="რუსული"><label for="origin-ru">რუსული</label>
+<input id="origin-en" type="radio" name="origin" value="ინგლისური"><label for="origin-en">ინგლისური</label>
+</div></fieldset></div><p class="results" id="results" role="status"></p><div class="scroll" tabindex="0" role="region" aria-label="ლექსიკონის ჩანაწერები"><table aria-label="ბარბარიზმები და მათი ქართული შესატყვისები"><thead><tr><th scope="col">ბარბარიზმი</th><th scope="col">ქართული შესატყვისი</th><th scope="col">წყარო</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+<section class="section wrap" id="sources"><h2>წყაროები</h2><ul class="references"><li><a href="https://barbarisms.ge/about/">თსუ-ის ლექსიკოგრაფიული ცენტრი · ბარბარიზმების ლექსიკონი</a>. სიტყვების წარმოშობა და ქართული შესატყვისები. <a href="https://barbarisms.ge/browse/">ყველა ჩანაწერის ნახვა</a>.</li><li><a href="https://barbarisms.ge/article1/">თინათინ მარგალიტაძე · სჭირდება თუ არა ქართულ ენას გაინგლისურება?</a> უცხო სიტყვების გავრცელება და კონტექსტის მიხედვით შესატყვისის შერჩევა.</li></ul></section>
+</main><footer><div class="wrap">ბარბარიზმები · სასწავლო ინტერნეტრესურსი</div></footer>
+<script>
+const everydaySource = 'https://www.aura.ge/menu/2-istoriebi/317-leqsebi-deda-enaze/14846-vilaparakot-qartulad-barbarizmebis-leqsikoni.html';
+const vocabulary = [
+  ['კურტკა','ქურთუკი','რუსული','b/sa3/'],
+  ['საროჩკა','პერანგი','რუსული',everydaySource],
+  ['ნასკი','წინდა','რუსული',everydaySource],
+  ['სუმკა','ჩანთა','რუსული',everydaySource],
+  ['ტუფლი','ფეხსაცმელი','რუსული',everydaySource],
+  ['სპიჩკა','ასანთი','რუსული',everydaySource],
+  ['კალიასკა','ეტლი','რუსული','b/xhr/'],
+  ['დასეივება','შენახვა','ინგლისური','files/barbarisms-dictionary-%28en-ka%29-201704.pdf#page=11'],
+  ['დედლაინი','ბოლო ვადა','ინგლისური','files/barbarisms-dictionary-%28en-ka%29-201704.pdf#page=12'],
+  ['ივენთი','ღონისძიება','ინგლისური','b/wax/'],
+  ['გაიდლაინი','სახელმძღვანელო მითითებები, ინსტრუქცია','ინგლისური','b/v9n/'],
+  ['კაროჩე','მოკლედ','რუსული','b/hsp/'],
+  ['ბარდაჩოკი','სანივთე თარო','რუსული','b/tmd/'],
+  ["ვაფშე", "საერთოდ", "რუსული", everydaySource],
+  ["ვედრო", "სათლი", "რუსული", everydaySource],
+  ["ვეშოლკა", "ტანსაცმლის საკიდი", "რუსული", everydaySource],
+  ["ვიზიტკა", "სავიზიტო ბარათი", "რუსული", everydaySource],
+  ["ზაბორი", "ღობე", "რუსული", everydaySource],
+  ["ზავოდი", "ქარხანა", "რუსული", everydaySource],
+  ["ზანავესკა", "ფარდა", "რუსული", everydaySource],
+  ["ზონტიკი", "ქოლგა", "რუსული", everydaySource],
+  ["კუხნა", "სამზარეულო", "რუსული", everydaySource],
+  ["კრილო", "ფრთა", "რუსული", everydaySource],
+  ["ლამპოჩკა", "ნათურა", "რუსული", everydaySource],
+  ["ლუსტრა", "ჭაღი", "რუსული", everydaySource],
+  ["მალინა", "ჟოლო", "რუსული", everydaySource],
+  ["მაიკა", "მაისური", "რუსული", everydaySource],
+  ["მარაზილკა", "საყინულე", "რუსული", everydaySource],
+  ["მატორი", "ძრავა", "რუსული", everydaySource],
+  ["მეშოკი", "ტომარა", "რუსული", everydaySource],
+  ["ნასოსი", "ტუმბო", "რუსული", everydaySource],
+  ["პადვალი", "სარდაფი", "რუსული", everydaySource],
+  ["პაკრიშკა", "საბურავი", "რუსული", everydaySource],
+  ["პერერივი", "შესვენება", "რუსული", everydaySource],
+  ["პეტრუშკა", "ოხრახუში", "რუსული", everydaySource],
+  ["პილასოსი", "მტვერსასრუტი", "რუსული", everydaySource],
+  ["პოლი", "იატაკი", "რუსული", everydaySource],
+  ["პრიჩოსკა", "ვარცხნილობა", "რუსული", everydaySource],
+  ["პროსტინა", "ზეწარი", "რუსული", everydaySource],
+  ["რაკოვინა", "ნიჟარა", "რუსული", everydaySource],
+  ["რიჩაგი", "ბერკეტი", "რუსული", everydaySource],
+  ["რუჩნიკი", "ხელის მუხრუჭი", "რუსული", everydaySource],
+  ["რუჩკა", "კალამი", "რუსული", everydaySource],
+  ["ფერჩატკი", "ხელთათმანი", "რუსული", everydaySource],
+  ["ჩაინიკი", "ჩაიდანი", "რუსული", everydaySource],
+  ["ჩერდაკი", "სხვენი", "რუსული", everydaySource],
+  ["შკაფი", "კარადა", "რუსული", everydaySource],
+  ["შუტკა", "ხუმრობა", "რუსული", everydaySource],
+  ["მითინგი", "შეხვედრა", "ინგლისური", "browse/?pn=86"],
+  ["ლინკი", "ბმული", "ინგლისური", "b/xjj/"],
+  ["ფასილიტატორი", "წარმმართველი", "ინგლისური", "b/jnd/"],
+  ["დაფორვარდება", "გადაგზავნა", "ინგლისური", "b/cxz/"],
+  ["აჯენდა", "დღის წესრიგი", "ინგლისური", "browse/?pn=11"],
+  ["დაფეისთება", "ჩასმა", "ინგლისური", "browse/?pn=27"],
+  ["დეიოფი", "დასვენების დღე", "ინგლისური", "browse/?pn=31"],
+  ["დესტინაცია", "დანიშნულების ადგილი", "ინგლისური", "files/barbarisms-dictionary-%28en-ka%29-201704.pdf#page=12"],
+  ["ევალუაცია", "შეფასება", "ინგლისური", "files/barbarisms-dictionary-%28en-ka%29-201704.pdf#page=39"],
+  ["ბორდი", "მმართველი საბჭო", "ინგლისური", "b/xag/"],
+  ["პოზიცია", "თანამდებობა", "ინგლისური", "b/xy2/"],
+  ["აპლიკაცია", "განაცხადი", "ინგლისური", "b/c6q/"],
+  ["დრაივი", "მუხტი", "ინგლისური", "browse/?pn=34"],
+  ["ლაითი", "მსუბუქი", "ინგლისური", "b/wwk/"],
+];
+const byId = id => document.getElementById(id);
+function element(tag,text,className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function sourceLink(path,label,className) {
+  const link = element('a',label,className);
+  link.href = path.startsWith('https://') ? path : 'https://barbarisms.ge/'+path;
+  return link;
+}
+function button(text,className,action) {
+  const node = element('button',text,className);
+  node.type = 'button';
+  node.addEventListener('click',action);
+  return node;
+}
+function shuffle(values) {
+  const items = [...values];
+  for (let i=items.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [items[i],items[j]] = [items[j],items[i]];
+  }
+  return items;
+}
+const defensePanel = byId('defense-panel');
+const defenseLength = 15;
+let defenseDeck, defenseRound, defenseScore;
+
+function startDefense() {
+  const entries = shuffle(vocabulary).slice(0, defenseLength);
+  const types = shuffle(entries.map((_,index)=>index%2===0));
+  defenseDeck = entries.map((entry,index)=>({entry,barbarism:types[index]}));
+  defenseRound = 0;
+  defenseScore = 0;
+  showDefenseRound();
+}
+
+function makeWordTrack(text) {
+  const track = element('div',null,'word-track');
+  const incoming = element('p',text,'incoming-word');
+  const lane = element('div',null,'word-lane');
+  lane.append(incoming);
+  track.append(lane,byId('defense-map').content.cloneNode(true));
+  return {track,incoming};
+}
+
+function showDefenseRound() {
+  if (defenseRound===defenseDeck.length) {
+    const title = element('h3','შედეგი · '+defenseScore+' / '+defenseDeck.length);
+    title.tabIndex = -1;
+    defensePanel.replaceChildren(title,button('თავიდან თამაში','primary',startDefense));
+    title.focus();
+    return;
+  }
+  const {entry:[word,meaning,,path],barbarism} = defenseDeck[defenseRound];
+  const stats = element('div',null,'stats');
+  const points = element('span','ქულა '+defenseScore);
+  stats.append(element('span','სიტყვა '+(defenseRound+1)+' / '+defenseDeck.length),points);
+  const progress = element('progress');
+  progress.max = defenseDeck.length;
+  progress.value = defenseRound;
+  progress.setAttribute('aria-label','შემოწმებული სიტყვები');
+  const {track,incoming} = makeWordTrack(barbarism?word:meaning);
+  incoming.tabIndex = -1;
+  const actions = element('div',null,'defense-actions');
+  const feedback = element('div',null,'defense-feedback');
+  feedback.tabIndex = -1;
+  feedback.setAttribute('role','status');
+  const next = button(defenseRound===defenseDeck.length-1?'შედეგის ნახვა':'შემდეგი სიტყვა','primary',()=>{
+    defenseRound++;
+    showDefenseRound();
+  });
+  next.hidden = true;
+  function decide(stop) {
+    if (!next.hidden) return;
+    const correct = stop===barbarism;
+    track.classList.add(stop?'blocked':'open');
+    defenseScore += Number(correct);
+    points.textContent = 'ქულა '+defenseScore;
+    progress.value = defenseRound+1;
+    for (const action of actions.children) action.disabled = true;
+    const verdict = element('p',correct?'სწორია!':'არასწორია',correct?'defense-verdict correct':'defense-verdict incorrect');
+    if (correct) {
+      const confetti = element('span',null,'verdict-confetti');
+      confetti.setAttribute('aria-hidden','true');
+      const colors = ['#e6c7ff','#ffd5b5','#bdb1ff','#f4d9ff'];
+      for (const [index,[x,y]] of [[-44,-18],[-27,-32],[-7,-35],[17,-31],[39,-23],[61,-12],[-39,17],[29,23],[58,18]].entries()) {
+        const flake = element('i');
+        flake.style.setProperty('--flake-x',x+'px');
+        flake.style.setProperty('--flake-y',y+'px');
+        flake.style.setProperty('--flake-turn',(index*46-145)+'deg');
+        flake.style.setProperty('--flake-color',colors[index%colors.length]);
+        confetti.append(flake);
+      }
+      verdict.append(confetti);
+    }
+    feedback.append(
+      verdict,
+      element('p','„'+word+'“ ბარბარიზმია, ქართული შესატყვისი კი „'+meaning+'“.'),
+      sourceLink(path,'პასუხის წყარო','sourcesmall feedback-link')
+    );
+    next.hidden = false;
+    feedback.focus({preventScroll:true});
+  }
+  actions.append(
+    button('უკან დააბრუნე','option defense-stop',()=>decide(true)),
+    button('შემოუშვი','option defense-pass',()=>decide(false))
+  );
+  defensePanel.replaceChildren(stats,progress,track,actions,feedback,next);
+  incoming.focus({preventScroll:true});
+}
+
+const gameMeta = element('div',null,'game-meta');
+gameMeta.append(element('span','თამაში'),element('span',defenseLength+' სიტყვა'));
+const gamePreview = makeWordTrack('კურტკა').track;
+gamePreview.classList.add('preview');
+gamePreview.setAttribute('aria-hidden','true');
+defensePanel.append(
+  gameMeta,
+  element('h2','დაიცავი ქართული ენა ბარბარიზმებისგან!','game-intro-title'),
+  element('p','ყოველ ჯერზე ერთი სიტყვა გამოჩნდება. აირჩიე, ბარბარიზმია თუ ქართული შესატყვისი.','game-intro-copy'),
+  gamePreview,
+  button('თამაშის დაწყება','primary game-start',startDefense)
+);
+
+function renderDictionary() {
+  const query = byId('search').value.trim().normalize('NFC').toLocaleLowerCase('ka');
+  const origin = byId('origin').querySelector('input:checked').value;
+  const entries = vocabulary.filter(([word,meaning,language]) =>
+    (!origin || origin===language) && (word.includes(query) || meaning.includes(query)));
+  byId('rows').closest('.scroll').scrollTop = 0;
+  byId('results').textContent = entries.length?'ნაპოვნია '+entries.length+' ჩანაწერი.':'შესაბამისი სიტყვა ვერ მოიძებნა.';
+  byId('rows').replaceChildren(...entries.map(([word,meaning,,path])=>{
+    const row = element('tr');
+    const source = element('td');
+    source.append(sourceLink(path,'ლექსიკონი'));
+    row.append(element('td',word),element('td',meaning),source);
+    return row;
+  }));
+}
+byId('search').addEventListener('input',renderDictionary);
+byId('origin').addEventListener('change',renderDictionary);
+renderDictionary();
+</script>
+</body>
+</html>
