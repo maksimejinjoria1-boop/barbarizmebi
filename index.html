@@ -217,6 +217,18 @@ const vocabulary = [
   ["აპლიკაცია", "განაცხადი", "ინგლისური", "b/c6q/"],
   ["დრაივი", "მუხტი", "ინგლისური", "browse/?pn=34"],
   ["ლაითი", "მსუბუქი", "ინგლისური", "b/wwk/"],
+  ['კონტროვერსიული','საკამათო / სადავო','ინგლისური','https://barbarisms.ge/'],
+  ['პაიანიკი','სარჩილავი','რუსული','https://barbarisms.ge/'],
+  ['პაიალნიკი','სარჩილავი','რუსული','https://barbarisms.ge/'],
+  ['დამკრატი','დომკრატი','რუსული','https://barbarisms.ge/'],
+  ['დანკრატი','დომკრატი','რუსული','https://barbarisms.ge/'],
+  ['დანგრატი','დომკრატი','რუსული','https://barbarisms.ge/'],
+  ['კოფევარკა','ყავის მადუღარა','რუსული','https://barbarisms.ge/'],
+  ['პოლის ჯოხი','იატაკის ჯოხი','რუსული','https://barbarisms.ge/'],
+  ['ტაჩკა','ურიკა','რუსული','b/rmx/'],
+  ['გლაზოკი','საჭვრეტი','რუსული','https://barbarisms.ge/'],
+  ['ფანერკა','ფანერა','რუსული','https://barbarisms.ge/'],
+  ['პახმელია','ნაბახუსევი','რუსული','b/zd3/'],
 ];
 const byId = id => document.getElementById(id);
 function element(tag,text,className) {
@@ -282,7 +294,7 @@ function showDefenseRound() {
   progress.max = defenseDeck.length;
   progress.value = defenseRound;
   progress.setAttribute('aria-label','შემოწმებული სიტყვები');
-  const {track,incoming} = makeWordTrack(barbarism?word:meaning);
+  const {track,incoming} = makeWordTrack(barbarism?word:meaning.split(' / ')[0]);
   incoming.tabIndex = -1;
   const actions = element('div',null,'defense-actions');
   const feedback = element('div',null,'defense-feedback');
